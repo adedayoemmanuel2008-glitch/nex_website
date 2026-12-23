@@ -1,24 +1,40 @@
 (function () {
-  // Paste your direct download URL for NEX.apk here
-  const ANDROID_RELEASE_URL = "";
+  // Direct GitHub Release download URL for NEX v3.0 Android APK
+  const ANDROID_RELEASE_URL =
+    "https://github.com/adedayoemmanuel2008-glitch/nex_website/releases/download/v3.0/application-90c8f38e-de4b-496f-8818-e868df6ab758.1.apk";
+  const APK_FILENAME = "NEX-v3.0.apk";
 
   // Paste your PalmStore URL here once approved (leave empty to keep "Coming Soon")
   const PALMSTORE_URL = "";
 
+  const topDownloadBtn = document.getElementById("top-download-btn");
   const androidBtn = document.getElementById("android-download-btn");
   const palmBtn = document.getElementById("palmstore-btn");
   const statusEl = document.getElementById("download-status");
 
-  if (androidBtn) {
+  const downloadButtons = [topDownloadBtn, androidBtn].filter(Boolean);
+
+  if (downloadButtons.length) {
     if (ANDROID_RELEASE_URL.trim()) {
-      androidBtn.href = ANDROID_RELEASE_URL.trim();
+      downloadButtons.forEach((btn) => {
+        btn.href = ANDROID_RELEASE_URL.trim();
+        btn.setAttribute("download", APK_FILENAME);
+        btn.addEventListener("click", () => {
+          if (statusEl) {
+            statusEl.textContent =
+              "Starting NEX v3.0 APK download...";
+          }
+        });
+      });
     } else {
-      androidBtn.addEventListener("click", (event) => {
-        event.preventDefault();
-        if (statusEl) {
-          statusEl.textContent =
-            "Download link is being prepared for NEX v3.0. Check back shortly.";
-        }
+      downloadButtons.forEach((btn) => {
+        btn.addEventListener("click", (event) => {
+          event.preventDefault();
+          if (statusEl) {
+            statusEl.textContent =
+              "Download link is being prepared for NEX v3.0. Check back shortly.";
+          }
+        });
       });
     }
   }
