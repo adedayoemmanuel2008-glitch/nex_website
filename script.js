@@ -1,8 +1,8 @@
 (function () {
-  // Direct GitHub Release download URL for NEX v3.0 Android APK
+  // Always points to the latest published nex-latest.apk asset on GitHub Releases
   const ANDROID_RELEASE_URL =
-    "https://github.com/adedayoemmanuel2008-glitch/nex_website/releases/download/v3.0/application-90c8f38e-de4b-496f-8818-e868df6ab758.1.apk";
-  const APK_FILENAME = "NEX-v3.0.apk";
+    "https://github.com/adedayoemmanuel2008-glitch/nex_website/releases/latest/download/nex-latest.apk";
+  const APK_FILENAME = "nex-latest.apk";
 
   // Paste your PalmStore URL here once approved (leave empty to keep "Coming Soon")
   const PALMSTORE_URL = "";
@@ -22,7 +22,7 @@
         btn.addEventListener("click", () => {
           if (statusEl) {
             statusEl.textContent =
-              "Starting NEX v3.0 APK download...";
+              "Starting NEX latest APK download...";
           }
         });
       });
@@ -32,7 +32,7 @@
           event.preventDefault();
           if (statusEl) {
             statusEl.textContent =
-              "Download link is being prepared for NEX v3.0. Check back shortly.";
+              "Download link is being prepared. Check back shortly.";
           }
         });
       });
